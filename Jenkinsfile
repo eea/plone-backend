@@ -16,7 +16,7 @@ pipeline {
         TAG = BUILD_TAG.toLowerCase()
       }
       steps {
-        node(label: 'docker') {
+        node(label: 'docker-test') {
           script {
             try {
               checkout scm
