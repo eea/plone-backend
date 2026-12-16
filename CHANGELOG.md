@@ -1,6 +1,12 @@
 # Changelog
 
 
+## [6.1.7-2](https://github.com/eea/plone-backend/releases/tag/6.1.7-2) - 2026-12-16T09:36:02Z
+
+### Internal
+
+- chore(docker): disable runtime zope.i18n .mo compilation for read-only rootfs (#15) - [Alin Voinea -  [`292b5cc`](https://github.com/eea/plone-backend/commit/292b5ccf57fd36842edc2e52883dfade80b16452)]
+
 ## [6.1.7-1](https://github.com/eea/plone-backend/releases/tag/6.1.7-1) - 2026-12-15T15:43:09Z
 
 ### Plone
