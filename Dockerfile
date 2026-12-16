@@ -28,7 +28,8 @@ ENV PLONE_VERSION=6.1.7 \
     RELSTORAGE_BLOB_CACHE_SIZE=2000mb \
     ZODB_CACHE_SIZE=250000 \
     ZOPE_FORM_MEMORY_LIMIT=250MB \
-    PROFILES=eea.kitkat:default
+    PROFILES=eea.kitkat:default \
+    zope_i18n_compile_mo_files=""
 
 # Fix libxml2 CVE vulnerabilities
 RUN apt-get update \
