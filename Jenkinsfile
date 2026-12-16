@@ -26,22 +26,36 @@ pipeline {
             } else if (env.BRANCH_NAME == 'master') {
               pushTag = 'latest'
             }
-            try {
-              checkout scm
-              sh '''docker build --no-cache -t ${IMAGE_NAME}:${TAG} .'''
-              // Fails the stage (and skips the push below) if tests fail
-              sh '''./test/run.sh ${IMAGE_NAME}:${TAG}'''
-              if (pushTag) {
-                sh "docker tag ${IMAGE_NAME}:${TAG} ${IMAGE_NAME}:${pushTag}"
-                docker.withRegistry('', 'eeajenkins') {
-                  docker.image("${IMAGE_NAME}:${pushTag}").push()
+            env.PUSH_TAG = pushTag
+            checkout scm
+            // Everything runs inside withRegistry: buildx keeps builders in DOCKER_CONFIG,
+            // which withRegistry may point to a temporary directory.
+            docker.withRegistry('', 'eeajenkins') {
+              try {
+                // A new, empty builder per build: no stale cache (fresh dependencies, like
+                // --no-cache) and no clash with concurrent builds on the node.
+                sh '''
+                  docker buildx create --name ${TAG} --driver docker-container
+                  docker buildx build --builder ${TAG} --pull \
+                    --platform linux/amd64 \
+                    -t ${IMAGE_NAME}:${TAG} --load .
+                '''
+                // Fails the stage (and skips the push below) if tests fail
+                sh '''./test/run.sh ${IMAGE_NAME}:${TAG}'''
+                if (pushTag) {
+                  // Same builder: amd64 comes from its cache, so the pushed amd64 image is
+                  // the tested one; only arm64 is built here. One multi-arch tag.
+                  sh '''
+                    ls /proc/sys/fs/binfmt_misc/qemu-aarch64 2>/dev/null || docker run --privileged --rm tonistiigi/binfmt --install arm64
+                    docker buildx build --builder ${TAG} \
+                      --platform linux/amd64,linux/arm64 \
+                      -t ${IMAGE_NAME}:${PUSH_TAG} --push .
+                  '''
                 }
+              } finally {
+                sh script: "docker buildx rm ${TAG}", returnStatus: true
+                sh script: "docker rmi ${IMAGE_NAME}:${TAG}", returnStatus: true
               }
-            } finally {
-              if (pushTag) {
-                sh script: "docker rmi ${IMAGE_NAME}:${pushTag}", returnStatus: true
-              }
-              sh script: "docker rmi ${IMAGE_NAME}:${TAG}", returnStatus: true
             }
           }
         }
