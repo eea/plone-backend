@@ -45,8 +45,8 @@ pipeline {
                 if (pushTag) {
                   // Same builder: amd64 comes from its cache, so the pushed amd64 image is
                   // the tested one; only arm64 is built here. One multi-arch tag.
+                  // arm64 emulation (QEMU) is registered by the agent (eeacms/jenkins-slave-dind >= 29.6-1258-3).
                   sh '''
-                    ls /proc/sys/fs/binfmt_misc/qemu-aarch64 2>/dev/null || docker run --privileged --rm tonistiigi/binfmt --install arm64
                     docker buildx build --builder ${TAG} \
                       --platform linux/amd64,linux/arm64 \
                       -t ${IMAGE_NAME}:${PUSH_TAG} --push .
