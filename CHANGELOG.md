@@ -1,6 +1,12 @@
 # Changelog
 
 
+## [6.1.7-4](https://github.com/eea/plone-backend/releases/tag/6.1.7-4) - 2026-12-23T00:36:29Z
+
+### Internal
+
+- ci(betterleaks): use the shared EEA action and add a weekly history audit - [valentinab25 -  [`a936721`](https://github.com/eea/plone-backend/commit/a9367219cf93758c8e87a1cc483427b1724c104f)]
+
 ## [6.1.7-3](https://github.com/eea/plone-backend/releases/tag/6.1.7-3) - 2026-12-17T00:36:59Z
 
 ### Internal
