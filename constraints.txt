@@ -20,7 +20,7 @@ collective.exportimport==1.16
 # https://github.com/collective/collective.taxonomy/pull/172
 collective.taxonomy==3.1.8dev1
 
-eea.api.controlpanel==1.4
+eea.api.controlpanel==1.5
 eea.api.layout==3.5
 eea.banner==1.8
 eea.coremetadata==6.5
