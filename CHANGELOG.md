@@ -1,6 +1,32 @@
 # Changelog
 
 
+## [6.1.7-5](https://github.com/eea/plone-backend/releases/tag/6.1.7-5) - 2026-12-23T18:28:53Z
+
+### Dependency updates
+
+##### [eea.api.controlpanel](https://github.com/eea/eea.api.controlpanel/releases): 1.4 ~ 1.5
+
+* Fix: Replace ``pkg_resources`` with ``importlib.metadata`` in ``@system``
+  endpoint for Python 3.13 / setuptools compatibility.
+  [avoinea]
+* Change: Bump ``betterleaks-action`` to ``v0.3.0``.
+  [avoinea]
+
+##### [eea.kitkat](https://github.com/eea/eea.kitkat/releases): 8.5 ~ 9.0
+
+* Breaking: Remove legacy captcha browser views and REST API endpoints and add
+  upgrade step to clean up legacy captcha registry records.
+  [jladage, avoinea]
+
+##### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 14.3 ~ 14.4
+
+* Bug fix: working copies of folderish content get a complete "Initial
+  version". Reverting a working copy to it no longer empties it and no longer
+  makes Apply fail with "Unauthorized" - refs #311249
+  [dobri1408]
+
+
 ## [6.1.7-4](https://github.com/eea/plone-backend/releases/tag/6.1.7-4) - 2026-12-23T00:36:29Z
 
 ### Internal
