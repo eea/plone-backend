@@ -9,7 +9,7 @@ python-memcached==1.62
 redis==8.1.0
 
 # EEA KitKat bundle
-eea.kitkat==8.5
+eea.kitkat==9.0
 
 # Required by eea.kitkat
 collective.regenv==1.0.0
