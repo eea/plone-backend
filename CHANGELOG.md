@@ -1,6 +1,13 @@
 # Changelog
 
 
+## [6.1.7-6](https://github.com/eea/plone-backend/releases/tag/6.1.7-6) - 2026-12-25T00:21:07Z
+
+### Dependency updates
+
+##### [pas.plugins.eea](https://pypi.org/project/pas.plugins.eea/#changelog): 1.7 ~ 1.8
+
+
 ## [6.1.7-5](https://github.com/eea/plone-backend/releases/tag/6.1.7-5) - 2026-12-23T18:28:53Z
 
 ### Dependency updates
